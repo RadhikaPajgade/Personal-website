@@ -23,29 +23,29 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
   <style>
-    /* ---------- Logo strip ---------- */
-    .logo-strip { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:20px 56px; padding:18px 12px; }
-    .logo-strip a { display:flex; flex-direction:column; align-items:center; text-decoration:none; color:inherit; }
-    .logo-strip img { height:64px; width:auto; max-width:170px; object-fit:contain; }
-    .logo-strip span { font-size:12px; margin-top:4px; text-align:center; max-width:170px; }
+    /* ---------- Rotating logo carousel (top of page) ---------- */
+    .logoSwiper { width:100%; padding:10px 0 36px; }
+    .logo-slide { display:flex; flex-direction:column; align-items:center; justify-content:center; height:230px; text-decoration:none; color:inherit; }
+    .logo-slide img { height:150px; width:auto; max-width:80%; object-fit:contain;
+      background:transparent !important; border-radius:0 !important; box-shadow:none !important; border:0 !important; }
+    .logo-name { margin:14px 0 0; text-align:center; font-weight:600; }
 
     /* ---------- Gallery ---------- */
     .gallery-block { width:100%; min-width:0; margin-bottom:28px; }
     .gallery-block[hidden] { display:none; }
     .gallery-block h3 { margin:6px 0 14px; }
 
-    .mySwiper { width:100%; padding-bottom:38px; --swiper-navigation-size:26px; }
-    .mySwiper .swiper-slide { height:auto; }
-    .photo-card { position:relative; margin:0; width:100%; height:260px; border-radius:12px; overflow:hidden; background:#cfe9ee; cursor:zoom-in; }
+    .gallerySwiper { width:100%; padding-bottom:40px; --swiper-navigation-size:26px; }
+    .gallerySwiper .swiper-slide { height:auto; }
+    .photo-card { position:relative; margin:0; width:100%; height:280px; border-radius:12px; overflow:hidden; background:#cfe9ee; cursor:zoom-in; }
     .photo-card img { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
     .photo-card figcaption { position:absolute; left:0; right:0; bottom:0; padding:30px 12px 10px; color:#fff; font-size:14px; font-weight:600; line-height:1.3;
       background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); }
     .swiper-pagination-bullet { width:12px; height:12px; margin:0 4px; cursor:pointer; }
 
     /* ---------- Press cuttings ---------- */
-    .press-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:18px; }
     .press-item { display:block; text-decoration:none; color:inherit; cursor:zoom-in; }
-    .press-item img { width:100%; height:250px; object-fit:cover; object-position:top; border-radius:8px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); display:block; }
+    .press-item img { width:100%; height:300px; object-fit:cover; object-position:top; border-radius:8px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); display:block; }
     .press-item span { display:block; font-size:14px; margin-top:8px; }
 
     /* ---------- Lightbox ---------- */
@@ -70,11 +70,11 @@
         <a class="nav-link scrollto" href="#Home"><h5>Home</h5></a>
         <a class="nav-link scrollto" href="#Experience"><h5>Experience</h5></a>
         <a class="nav-link scrollto" href="#Education"><h5>Education</h5></a>
-        <a class="nav-link scrollto" href="#Gallery"><h5>Gallery</h5></a>
         <a class="nav-link scrollto" href="#Publications"><h5>Publications</h5></a>
         <a class="nav-link scrollto" href="#Technical-Skills"><h5>Technical Skills</h5></a>
         <a class="nav-link scrollto" href="#Projects"><h5>Projects</h5></a>
         <a class="nav-link scrollto" href="#Memberships"><h5>Memberships</h5></a>
+        <a class="nav-link scrollto" href="#Gallery"><h5>Gallery</h5></a>
       </div>
     </div>
   </div>
@@ -113,23 +113,30 @@
       </div>
     </section>
 
-    <!-- Affiliations (logo strip) -->
+    <!-- Affiliations (rotating logo carousel) -->
     <section id="Affiliations" class="Affiliations" style="background-color:#E0FFFF">
-      <div class="primary_container">
-        <div class="logo-strip">
-          <a href="https://www.iitb.ac.in" target="_blank" rel="noopener noreferrer" title="Indian Institute of Technology, Bombay">
+      <div class="swiper logoSwiper">
+        <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a class="logo-slide" href="https://www.iitb.ac.in" target="_blank" rel="noopener noreferrer" title="Indian Institute of Technology, Bombay">
             <img src="assets/svg/Album/IITB.png" alt="IIT Bombay logo">
-            <span>Indian Institute of Technology, Bombay</span>
-          </a>
-          <a href="https://www.gcoea.ac.in" target="_blank" rel="noopener noreferrer" title="Government College of Engineering, Amravati">
-            <img src="assets/svg/Album/GCOEA.png" alt="Government College of Engineering, Amravati logo">
-            <span>Government College of Engineering, Amravati</span>
-          </a>
-          <a href="https://www.eeri.org" target="_blank" rel="noopener noreferrer" title="Earthquake Engineering Research Institute">
-            <img src="assets/svg/Album/EERI.png" alt="EERI logo">
-            <span>Earthquake Engineering Research Institute</span>
+            <h5 class="logo-name">Indian Institute of Technology, Bombay</h5>
           </a>
         </div>
+        <div class="swiper-slide">
+          <a class="logo-slide" href="https://www.gcoea.ac.in" target="_blank" rel="noopener noreferrer" title="Government College of Engineering, Amravati">
+            <img src="assets/svg/Album/GCOEA.png" alt="Government College of Engineering, Amravati logo">
+            <h5 class="logo-name">Government College of Engineering, Amravati</h5>
+          </a>
+        </div>
+        <div class="swiper-slide">
+          <a class="logo-slide" href="https://www.eeri.org" target="_blank" rel="noopener noreferrer" title="Earthquake Engineering Research Institute">
+            <img src="assets/svg/Album/EERI.png" alt="EERI logo">
+            <h5 class="logo-name">Earthquake Engineering Research Institute</h5>
+          </a>
+        </div>
+        </div>
+        <div class="swiper-pagination"></div>
       </div>
     </section>
 
@@ -240,52 +247,8 @@
       </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section id="Gallery" class="Gallery" style="background-color:#B0E0E6; scroll-margin-top:70px">
-      <div class="primary_container">
-        <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
-          <h1 style="font-weight:700;">Gallery</h1>
-
-          <!-- Seminar / conference photos: filled from the seminarPhotos list in the script at the bottom of this page.
-               Stays hidden until you add at least one photo there. -->
-          <div id="seminar-block" class="gallery-block" hidden>
-            <h3>Seminars &amp; Conferences</h3>
-            <div class="swiper mySwiper">
-              <div class="swiper-wrapper" id="seminar-wrapper"></div>
-              <div class="swiper-pagination"></div>
-              <div class="swiper-button-prev" aria-label="Previous photo"></div>
-              <div class="swiper-button-next" aria-label="Next photo"></div>
-            </div>
-          </div>
-
-          <!-- Newspaper cuttings: click a thumbnail to read it full size -->
-          <div class="gallery-block">
-            <h3>In the News</h3>
-            <div class="press-grid">
-              <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage, SGSITS (1 of 4)">
-                <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)" loading="lazy">
-                <span>Press coverage, SGSITS (1)</span>
-              </a>
-              <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage, SGSITS (2 of 4)">
-                <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)" loading="lazy">
-                <span>Press coverage, SGSITS (2)</span>
-              </a>
-              <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage, SGSITS (3 of 4)">
-                <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)" loading="lazy">
-                <span>Press coverage, SGSITS (3)</span>
-              </a>
-              <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage, SGSITS (4 of 4)">
-                <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)" loading="lazy">
-                <span>Press coverage, SGSITS (4)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Publications Section -->
-    <section id="Publications" class="Publications" style="background-color:#E0FFFF">
+    <section id="Publications" class="Publications" style="background-color:#B0E0E6">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Publications</h1>
@@ -343,13 +306,13 @@
     </section>
 
     <!-- Technical Skills Section -->
-    <section id="Technical-Skills" class="Technical-Skills" style="background-color:#B0E0E6">
+    <section id="Technical-Skills" class="Technical-Skills" style="background-color:#E0FFFF">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Technical Skills</h1>
           <ul>
-            <li><strong>Design &amp; Analysis Software:- </strong> ETABS, SAP2000, STAAD.Pro, SAFE, MIDAS, AutoCAD, OpenSees, Seismosoft, Osdag</li>
-            <li><strong>Hazard, Risk &amp; Sustainability Tools:- </strong> PACT (FEMA P-58), OpenQuake, 3psLCCA, Athena Impact Estimator</li>
+            <li><strong>Design &amp; Analysis Software:- </strong> ETABS, SAP2000, STAAD.Pro, SAFE, MIDAS, AutoCAD, OpenSees, Seismosoft, <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer">Osdag</a></li>
+            <li><strong>Hazard, Risk &amp; Sustainability Tools:- </strong> PACT (FEMA P-58), OpenQuake, <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a>, Athena Impact Estimator</li>
             <li><strong>Programming Software:- </strong> Python, MATLAB, R</li>
             <li><strong>Document Preparation Software:- </strong> LaTeX, MS Office</li>
             <li><strong>Other Software: </strong> Learning Management Systems & Tools (ie., Moodle, SAFE IITB, Bodhitree), Video Editing (ie., Shotcut, OpenShot)</li>
@@ -359,7 +322,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="Projects" class="Projects" style="background-color:#E0FFFF">
+    <section id="Projects" class="Projects" style="background-color:#B0E0E6">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Research &amp; Academic Projects</h1>
@@ -369,7 +332,7 @@
             <p><strong>Ministry of Steel-sponsored project</strong> [IIT Bombay] (January, 2026 – Present)	</p>
             <ul>
               <li>Developing an integrated software tool that combines optimisation-based design of steel girder bridges with life cycle cost calculation.</li>
-              <li>Related open-source work: the optimisation-based steel plate girder design module in <strong>Osdag</strong>, <strong>OsdagBridge</strong> for short-span steel bridge design, and the life cycle cost tool <strong>3psLCCA</strong>.</li>
+              <li>Related open-source work: the optimisation-based steel plate girder design module in <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer"><strong>Osdag</strong></a>, <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer"><strong>OsdagBridge</strong></a> for short-span steel bridge design, and the life cycle cost tool <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer"><strong>3psLCCA</strong></a>.</li>
               <li>Related publications: SPMCE 2026, STESSA 2026 and the IABSE Symposium Guwahati 2027 submissions (see Publications).</li>
             </ul>
           </div>
@@ -421,7 +384,7 @@
     </section>
 
     <!-- Professional Memberships Section -->
-    <section id="Memberships" class="Memberships" style="background-color:#B0E0E6">
+    <section id="Memberships" class="Memberships" style="background-color:#E0FFFF">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Professional Memberships</h1>
@@ -431,6 +394,63 @@
             <li>Indian Society for Earthquake Technology (ISET); Life Member</li>
             <li>Indian Institution of Bridge Engineers (IIBE); Life Member</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="Gallery" class="Gallery" style="background-color:#B0E0E6; scroll-margin-top:70px">
+      <div class="primary_container">
+        <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
+          <h1 style="font-weight:700;">Gallery</h1>
+
+          <!-- Seminar / conference photos: filled from the seminarPhotos list in the script at the bottom of this page.
+               Stays hidden until you add at least one photo there. -->
+          <div id="seminar-block" class="gallery-block" hidden>
+            <h3>Seminars &amp; Conferences</h3>
+            <div class="swiper gallerySwiper seminarSwiper">
+              <div class="swiper-wrapper" id="seminar-wrapper"></div>
+              <div class="swiper-pagination"></div>
+              <div class="swiper-button-prev" aria-label="Previous photo"></div>
+              <div class="swiper-button-next" aria-label="Next photo"></div>
+            </div>
+          </div>
+
+          <!-- Newspaper cuttings: rotating carousel, click a cutting to read it full size -->
+          <div class="gallery-block">
+            <h3>In the News</h3>
+            <div class="swiper gallerySwiper pressSwiper">
+              <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage, SGSITS (1 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)" loading="lazy">
+                  <span>Press coverage, SGSITS (1)</span>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage, SGSITS (2 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)" loading="lazy">
+                  <span>Press coverage, SGSITS (2)</span>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage, SGSITS (3 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)" loading="lazy">
+                  <span>Press coverage, SGSITS (3)</span>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage, SGSITS (4 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)" loading="lazy">
+                  <span>Press coverage, SGSITS (4)</span>
+                </a>
+              </div>
+              </div>
+              <div class="swiper-pagination"></div>
+              <div class="swiper-button-prev" aria-label="Previous cutting"></div>
+              <div class="swiper-button-next" aria-label="Next cutting"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -466,7 +486,27 @@
       // { src: "assets/svg/Album/wcee-2024-01.jpg",   caption: "18 WCEE, Milan, 2024" },
     ];
 
-    /* ---------- Build the seminar carousel ---------- */
+    /* ---------- Helpers ---------- */
+    function makeSwiper(selector, opts) {
+      const el = document.querySelector(selector);
+      if (!el) return null;
+      const base = { pagination: { el: el.querySelector(".swiper-pagination"), clickable: true } };
+      const next = el.querySelector(".swiper-button-next");
+      const prev = el.querySelector(".swiper-button-prev");
+      if (next && prev) base.navigation = { nextEl: next, prevEl: prev };
+      return new Swiper(el, Object.assign(base, opts));
+    }
+
+    /* ---------- 1. Rotating logos (top of page) ---------- */
+    makeSwiper(".logoSwiper", {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      loop: true,
+      speed: 1500,
+      autoplay: { delay: 4000, disableOnInteraction: false }
+    });
+
+    /* ---------- 2. Seminar / conference photos ---------- */
     (function () {
       if (!seminarPhotos.length) return;
       const wrapper = document.getElementById("seminar-wrapper");
@@ -491,18 +531,25 @@
         wrapper.appendChild(slide);
       });
       document.getElementById("seminar-block").hidden = false;
-
-      new Swiper(".mySwiper", {
+      makeSwiper(".seminarSwiper", {
         slidesPerView: 1,
         spaceBetween: 16,
         breakpoints: { 700: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } },
-        loop: seminarPhotos.length > 3,
+        rewind: true,
         speed: 800,
-        autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
-        pagination: { el: ".swiper-pagination", clickable: true },
-        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+        autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }
       });
     })();
+
+    /* ---------- 3. Newspaper cuttings ---------- */
+    makeSwiper(".pressSwiper", {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 3 } },
+      rewind: true,
+      speed: 800,
+      autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }
+    });
 
     /* ---------- Lightbox ---------- */
     (function () {
