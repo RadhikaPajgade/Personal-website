@@ -23,53 +23,40 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
   <style>
-  .swiper {
-    width: 100%;
-    height: 300px; /* Adjust height as needed */
-  }
-  .swiper-slide {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-    .swiper-pagination-bullet {
-  width: 20px;
-  height: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 4px;
-  cursor: pointer;
-}
+    /* ---------- Logo strip ---------- */
+    .logo-strip { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:20px 56px; padding:18px 12px; }
+    .logo-strip a { display:flex; flex-direction:column; align-items:center; text-decoration:none; color:inherit; }
+    .logo-strip img { height:64px; width:auto; max-width:170px; object-fit:contain; }
+    .logo-strip span { font-size:12px; margin-top:4px; text-align:center; max-width:170px; }
 
-      .overlay-button {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgba(0, 0, 0, 0.6); /* semi-transparent black */
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius: 25px;
-    text-align: center;
-    text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
-    margin: 0;
-    white-space: nowrap;
-}
+    /* ---------- Gallery ---------- */
+    .gallery-block { width:100%; min-width:0; margin-bottom:28px; }
+    .gallery-block[hidden] { display:none; }
+    .gallery-block h3 { margin:6px 0 14px; }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
+    .mySwiper { width:100%; padding-bottom:38px; --swiper-navigation-size:26px; }
+    .mySwiper .swiper-slide { height:auto; }
+    .photo-card { position:relative; margin:0; width:100%; height:260px; border-radius:12px; overflow:hidden; background:#cfe9ee; cursor:zoom-in; }
+    .photo-card img { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
+    .photo-card figcaption { position:absolute; left:0; right:0; bottom:0; padding:30px 12px 10px; color:#fff; font-size:14px; font-weight:600; line-height:1.3;
+      background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+    .swiper-pagination-bullet { width:12px; height:12px; margin:0 4px; cursor:pointer; }
 
+    /* ---------- Press cuttings ---------- */
+    .press-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:18px; }
+    .press-item { display:block; text-decoration:none; color:inherit; cursor:zoom-in; }
+    .press-item img { width:100%; height:250px; object-fit:cover; object-position:top; border-radius:8px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); display:block; }
+    .press-item span { display:block; font-size:14px; margin-top:8px; }
+
+    /* ---------- Lightbox ---------- */
+    #lightbox { position:fixed; inset:0; z-index:9999; display:none; flex-direction:column; align-items:center; justify-content:center;
+      background:rgba(0,0,0,.88); padding:20px; cursor:zoom-out; }
+    #lightbox.open { display:flex; }
+    #lightbox img { max-width:96vw; max-height:84vh; object-fit:contain; background:#fff; border-radius:4px; }
+    #lightbox p { color:#fff; margin:12px 0 0; font-size:15px; text-align:center; }
+    #lightbox .lb-close { position:absolute; top:12px; right:20px; color:#fff; font-size:34px; line-height:1; }
+
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); border:0; }
   </style>
 
 </head>
@@ -83,6 +70,7 @@
         <a class="nav-link scrollto" href="#Home"><h5>Home</h5></a>
         <a class="nav-link scrollto" href="#Experience"><h5>Experience</h5></a>
         <a class="nav-link scrollto" href="#Education"><h5>Education</h5></a>
+        <a class="nav-link scrollto" href="#Gallery"><h5>Gallery</h5></a>
         <a class="nav-link scrollto" href="#Publications"><h5>Publications</h5></a>
         <a class="nav-link scrollto" href="#Technical-Skills"><h5>Technical Skills</h5></a>
         <a class="nav-link scrollto" href="#Projects"><h5>Projects</h5></a>
@@ -125,49 +113,25 @@
       </div>
     </section>
 
-    <!-- Swiper Section -->
-  <section id="Swiper" class="Swiper" style="background-color:#E0FFFF">
-
-  <div class="swiper mySwiper">
-  <div class="swiper-wrapper">
-
-  <div class="swiper-slide" style="padding-bottom: 20px;">
-  <plain_article style="position: relative; height: 300px; background-color: #E0FFFF; border-radius: 12px; overflow: hidden;">
-    <a href="#" style="display: block; width: 100%; height: 100%; position: relative;">
-      <img src="assets/svg/Album/IITB.png"
-           alt="IIT Bombay Logo"
-           style="object-fit: contain; width: 100%; height: 100%; display: block; padding: 20px;">
-      <h5 class="overlay-button">Indian Institute of Technology, Bombay</h5>
-    </a>
-  </plain_article>
- </div>
-
-  <div class="swiper-slide" style="padding-bottom: 20px;">
-  <plain_article style="position: relative; height: 300px; background-color: #E0FFFF; border-radius: 12px; overflow: hidden;">
-    <a href="#" style="display: block; width: 100%; height: 100%; position: relative;">
-      <img src="assets/svg/Album/GCOEA.png"
-           alt="GCOEA Logo"
-           style="object-fit: contain; width: 100%; height: 100%; display: block; padding: 20px;">
-      <h5 class="overlay-button">Government College of Engineering, Amravati</h5>
-    </a>
-  </plain_article>
-</div>
-  <div class="swiper-slide" style="padding-bottom: 20px;">
-  <plain_article style="position: relative; height: 300px; background-color: #E0FFFF; border-radius: 12px; overflow: hidden;">
-    <a href="#" style="display: block; width: 100%; height: 100%; position: relative;">
-      <img src="assets/svg/Album/EERI.png"
-           alt="EERI Logo"
-           style="object-fit: contain; width: 100%; height: 100%; display: block; padding: 20px;">
-      <h5 class="overlay-button">Earthquake Engineering Research Institute</h5>
-    </a>
-  </plain_article>
-</div>
-
+    <!-- Affiliations (logo strip) -->
+    <section id="Affiliations" class="Affiliations" style="background-color:#E0FFFF">
+      <div class="primary_container">
+        <div class="logo-strip">
+          <a href="https://www.iitb.ac.in" target="_blank" rel="noopener noreferrer" title="Indian Institute of Technology, Bombay">
+            <img src="assets/svg/Album/IITB.png" alt="IIT Bombay logo">
+            <span>Indian Institute of Technology, Bombay</span>
+          </a>
+          <a href="https://www.gcoea.ac.in" target="_blank" rel="noopener noreferrer" title="Government College of Engineering, Amravati">
+            <img src="assets/svg/Album/GCOEA.png" alt="Government College of Engineering, Amravati logo">
+            <span>Government College of Engineering, Amravati</span>
+          </a>
+          <a href="https://www.eeri.org" target="_blank" rel="noopener noreferrer" title="Earthquake Engineering Research Institute">
+            <img src="assets/svg/Album/EERI.png" alt="EERI logo">
+            <span>Earthquake Engineering Research Institute</span>
+          </a>
+        </div>
       </div>
-      <!-- Optional navigation dots -->
-      <div class="swiper-pagination"></div>
-    </div>
-  </section>
+    </section>
 
     <!-- Research Interests Section -->
     <section id="Interests-Research" class="Interests-Research" style="background-color:#B0E0E6">
@@ -276,8 +240,52 @@
       </div>
     </section>
 
+    <!-- Gallery Section -->
+    <section id="Gallery" class="Gallery" style="background-color:#B0E0E6; scroll-margin-top:70px">
+      <div class="primary_container">
+        <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
+          <h1 style="font-weight:700;">Gallery</h1>
+
+          <!-- Seminar / conference photos: filled from the seminarPhotos list in the script at the bottom of this page.
+               Stays hidden until you add at least one photo there. -->
+          <div id="seminar-block" class="gallery-block" hidden>
+            <h3>Seminars &amp; Conferences</h3>
+            <div class="swiper mySwiper">
+              <div class="swiper-wrapper" id="seminar-wrapper"></div>
+              <div class="swiper-pagination"></div>
+              <div class="swiper-button-prev" aria-label="Previous photo"></div>
+              <div class="swiper-button-next" aria-label="Next photo"></div>
+            </div>
+          </div>
+
+          <!-- Newspaper cuttings: click a thumbnail to read it full size -->
+          <div class="gallery-block">
+            <h3>In the News</h3>
+            <div class="press-grid">
+              <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage, SGSITS (1 of 4)">
+                <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)" loading="lazy">
+                <span>Press coverage, SGSITS (1)</span>
+              </a>
+              <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage, SGSITS (2 of 4)">
+                <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)" loading="lazy">
+                <span>Press coverage, SGSITS (2)</span>
+              </a>
+              <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage, SGSITS (3 of 4)">
+                <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)" loading="lazy">
+                <span>Press coverage, SGSITS (3)</span>
+              </a>
+              <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage, SGSITS (4 of 4)">
+                <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)" loading="lazy">
+                <span>Press coverage, SGSITS (4)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Publications Section -->
-    <section id="Publications" class="Publications" style="background-color:#B0E0E6">
+    <section id="Publications" class="Publications" style="background-color:#E0FFFF">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Publications</h1>
@@ -335,7 +343,7 @@
     </section>
 
     <!-- Technical Skills Section -->
-    <section id="Technical-Skills" class="Technical-Skills" style="background-color:#E0FFFF">
+    <section id="Technical-Skills" class="Technical-Skills" style="background-color:#B0E0E6">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Technical Skills</h1>
@@ -351,7 +359,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="Projects" class="Projects" style="background-color:#B0E0E6">
+    <section id="Projects" class="Projects" style="background-color:#E0FFFF">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Research &amp; Academic Projects</h1>
@@ -413,7 +421,7 @@
     </section>
 
     <!-- Professional Memberships Section -->
-    <section id="Memberships" class="Memberships" style="background-color:#E0FFFF">
+    <section id="Memberships" class="Memberships" style="background-color:#B0E0E6">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Professional Memberships</h1>
@@ -438,22 +446,93 @@
   <script src="assets/js/mode_switcher.js" type="text/javascript"></script>
   <script src="assets/js/code_block.js" type="text/javascript"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-<script>
-  var swiper = new Swiper(".mySwiper", {
-    slidesPerView: 1,
-    spaceBetween: 10,
-    loop: true,
-    speed: 2000,
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false,
-    },
-  });
-</script>
+<!-- Lightbox (click any gallery photo or cutting to enlarge) -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
+    <span class="lb-close" aria-hidden="true">&times;</span>
+    <img alt="">
+    <p></p>
+  </div>
+
+  <script>
+    /* ============================================================
+       ADD YOUR SEMINAR / CONFERENCE PHOTOS HERE
+       1. Upload the photo to assets/svg/Album/ (use names without spaces, e.g. ialcce-2025-01.jpg)
+       2. Add one line below:  { src: "assets/svg/Album/<file>", caption: "What / where / when" },
+       The "Seminars & Conferences" carousel appears automatically once the list has at least one photo.
+       ============================================================ */
+    const seminarPhotos = [
+      // { src: "assets/svg/Album/ialcce-2025-01.jpg", caption: "Presenting at 9 IALCCE 2025, Melbourne" },
+      // { src: "assets/svg/Album/stessa-2026-01.jpg", caption: "Receiving the Best Paper Award, STESSA 2026, IIT Delhi" },
+      // { src: "assets/svg/Album/wcee-2024-01.jpg",   caption: "18 WCEE, Milan, 2024" },
+    ];
+
+    /* ---------- Build the seminar carousel ---------- */
+    (function () {
+      if (!seminarPhotos.length) return;
+      const wrapper = document.getElementById("seminar-wrapper");
+      seminarPhotos.forEach(function (p) {
+        const slide = document.createElement("div");
+        slide.className = "swiper-slide";
+        const fig = document.createElement("figure");
+        fig.className = "photo-card";
+        fig.setAttribute("data-lightbox", "");
+        fig.setAttribute("data-caption", p.caption || "");
+        const img = document.createElement("img");
+        img.src = encodeURI(p.src);
+        img.alt = p.alt || p.caption || "Seminar photo";
+        img.loading = "lazy";
+        fig.appendChild(img);
+        if (p.caption) {
+          const cap = document.createElement("figcaption");
+          cap.textContent = p.caption;
+          fig.appendChild(cap);
+        }
+        slide.appendChild(fig);
+        wrapper.appendChild(slide);
+      });
+      document.getElementById("seminar-block").hidden = false;
+
+      new Swiper(".mySwiper", {
+        slidesPerView: 1,
+        spaceBetween: 16,
+        breakpoints: { 700: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } },
+        loop: seminarPhotos.length > 3,
+        speed: 800,
+        autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" }
+      });
+    })();
+
+    /* ---------- Lightbox ---------- */
+    (function () {
+      const lb = document.getElementById("lightbox");
+      const lbImg = lb.querySelector("img");
+      const lbCap = lb.querySelector("p");
+      function open(src, cap) {
+        lbImg.src = src;
+        lbImg.alt = cap || "";
+        lbCap.textContent = cap || "";
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      }
+      function close() {
+        lb.classList.remove("open");
+        lb.setAttribute("aria-hidden", "true");
+        lbImg.removeAttribute("src");
+      }
+      document.addEventListener("click", function (e) {
+        const t = e.target.closest("[data-lightbox]");
+        if (!t) return;
+        const img = t.querySelector("img");
+        if (!img) return;
+        e.preventDefault();
+        open(img.currentSrc || img.src, t.getAttribute("data-caption") || "");
+      });
+      lb.addEventListener("click", close);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    })();
+  </script>
 </body>
 
 </html>
