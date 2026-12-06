@@ -24,11 +24,19 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
   <style>
     /* ---------- Rotating logo carousel (top of page) ---------- */
-    .logoSwiper { width:100%; padding:10px 0 36px; }
-    .logo-slide { display:flex; flex-direction:column; align-items:center; justify-content:center; height:230px; text-decoration:none; color:inherit; }
-    .logo-slide img { height:150px; width:auto; max-width:80%; object-fit:contain;
+    .logoSwiper { width:100%; padding:6px 0 30px; }
+    .logo-slide { display:flex; flex-direction:column; align-items:center; justify-content:center; height:170px; text-decoration:none; color:inherit; }
+    .logo-slide img { height:110px; width:auto; max-width:80%; object-fit:contain;
       background:transparent !important; border-radius:0 !important; box-shadow:none !important; border:0 !important; }
-    .logo-name { margin:14px 0 0; text-align:center; font-weight:600; }
+    .logo-name { margin:10px 0 0; text-align:center; font-weight:600; }
+
+    /* ---------- Hero: tagline + contact icons ---------- */
+    .hero-tagline { font-size:18px; font-weight:600; margin:2px 0 10px; }
+    .hero-icons { display:flex; gap:12px; margin-top:14px; }
+    .hero-icons a { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%;
+      background:#0b5ed7; color:#fff !important; text-decoration:none !important; font-size:22px; transition:background .2s, transform .2s; }
+    .hero-icons a:hover, .hero-icons a:focus-visible { background:#08428f; transform:translateY(-2px); }
+    .hero-icons a i { line-height:1; }
 
     /* ---------- Gallery ---------- */
     /* Sliders inside flex layouts need min-width:0 all the way up, otherwise the slider grows to the width of its images */
@@ -89,22 +97,23 @@
       <div class="flexbox_container_two_col flexbox_container_flip primary_container" style="padding-top: 20px;padding-bottom: 20px;">
         <div class="flexbox_item">
           <div>
-            <h1>Hi👋, I am Dr. Radhika Prakash Pajgade</h1>
-            <h4>Project Research Scientist, IIT Bombay (Ph.D. - Structures)</h4>
+            <h1>Dr. Radhika Prakash Pajgade</h1>
+            <h4>Project Research Scientist, IIT Bombay | Ph.D. (Structural Engineering)</h4>
+            <p class="hero-tagline">Whole-life carbon &middot; Life cycle assessment &middot; Net zero</p>
             <a href="mailto:radhikapajgade@gmail.com">
             <h4>radhikapajgade@gmail.com</h4>
             </a>
           </div>
-          <div style="flex: 20%;">
-            <a href="https://www.linkedin.com/in/radhika-pajgade/" target="_blank" rel="noopener noreferrer">
-              <i class="fa fa-linkedin-square fa-5x" aria-hidden="true"></i>
+          <div class="hero-icons">
+            <a href="https://www.linkedin.com/in/radhika-pajgade/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+              <i class="fa fa-linkedin" aria-hidden="true"></i>
             </a>
-            <a href="mailto:radhikapajgade@gmail.com">
-              <i class="fa fa-envelope-square fa-5x"></i>
+            <a href="mailto:radhikapajgade@gmail.com" aria-label="Send an email" title="Email">
+              <i class="fa fa-envelope" aria-hidden="true"></i>
             </a>
             <!--  Office Address -->
-            <a href=https://maps.app.goo.gl/3uTky5Y7TDUT3dm69>
-              <i class="fa fa-location-arrow fa-5x"></i>
+            <a href="https://maps.app.goo.gl/3uTky5Y7TDUT3dm69" target="_blank" rel="noopener noreferrer" aria-label="Office location on map" title="Office location">
+              <i class="fa fa-map-marker" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -148,7 +157,7 @@
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Research Interests</h1>
-          <p>Life cycle cost assessment | Life cycle assessment and whole life carbon | Sustainability | Seismic life cycle cost (FEMA P-58, HAZUS) | Hazard analysis and risk assessment | Probability and statistics | Bridge engineering | Design of steel and RC structures | Engineering software development</p>
+          <p>Life cycle cost assessment | Life cycle assessment and whole life carbon | Sustainability | Seismic life cycle cost (FEMA P-58, HAZUS) | Hazard analysis and risk assessment | Probability and statistics | Bridge engineering | Design of steel and RC structures | Earthquake engineering | Engineering software development</p>
         </div>
       </div>
     </section>
@@ -163,15 +172,20 @@
             <h5>Project Research Scientist (January, 2026 – Present) </h5>
             <ul>
               <li>Ministry of Steel-sponsored project: Development of an Integrated Design Optimization and Life-Cycle Cost Calculation Software for Steel Girder Bridges.</li>
+              <li>Developing a free and open-source software tool (<a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a> and <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer">OsdagBridge</a>) that combines design optimisation with life cycle cost and sustainability assessment of steel girder bridges.</li>
+              <li>Preparing technical documentation and reports for the sponsoring ministry.</li>
             </ul>
             <h5>Project Research Scientist (May, 2025 – December, 2025) </h5>
             <ul>
               <li>constructsteel-sponsored project: A Detailed Comparison of Life Cycle Costs of Short-Span Road Bridges with Prestressed Concrete Girders and Steel Girders.</li>
+              <li>Compared life cycle costs and environmental impacts of prestressed concrete and steel girder short-span bridges, and reported the findings to the sponsor.</li>
+              <li>Presented the results to the industry sponsor and at an international conference (IALCCE 2025, Melbourne).</li>
             </ul>
             <h5>Research Associate (November, 2024 – May, 2025) </h5>
             <ul>
               <li>Software development for optimum design and Life Cycle Cost Analysis of steel girder bridges.</li>
               <li>Preliminary Study Comparing Life Cycle Costs of Short Span Bridges - PSC vis-a-vis Steel (INSDAG project).</li>
+              <li>Research on life cycle cost and sustainability assessment methods at the SSRR Lab, which develops the <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a> tool.</li>
             </ul>
             <h5>Teaching Assistant, Dept. of Civil Engineering (January, 2019 – June, 2023) </h5>
             <ul>
@@ -229,6 +243,16 @@
               <td>Government College of Engineering, Amravati</td>
               <td>2018</td>
             </tr>
+            <tr>
+              <td>Higher Secondary</td>
+              <td>Dharampeth MP Deo Memorial Science College</td>
+              <td>2014</td>
+            </tr>
+            <tr>
+              <td>Secondary</td>
+              <td>St. Francis High School</td>
+              <td>2012</td>
+            </tr>
           </table>
         </div>
       </div>
@@ -243,6 +267,8 @@
             <ul>
               <li><strong>Best Paper Award</strong> under the theme “Steel Bridges, Towers and Transportation Infrastructure” for the paper “Life Cycle Cost Comparison of Steel Bridges Across Seismic Zones” at the 12th International Conference on the Behaviour of Steel Structures in Seismic Areas (<strong>STESSA 2026</strong>), IIT Delhi.</li>
               <li> Recipient of <strong> ANRF's International Travel Support (ITS) scheme grant </strong> to present a research paper at the 9th International Symposium on Life Cycle Civil Engineering (9 IALCCE 2025) in Melbourne, Australia. </li>
+              <li>Speaker at the <strong><a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a> and <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer">OsdagBridge</a> workshop</strong> conducted by the SSRR Lab team (IIT Bombay) at Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore, with an expert lecture and hands-on session on 3psLCCA (see <a href="#Gallery">Gallery</a>).</li>
+              <li>Completed training on the <strong>Science Based Targets initiative (SBTi)</strong>.</li>
               <li><strong>GATE 2018</strong>: AIR 3434, Score 626 (97.76 percentile among over 1.5 lakh aspirants) </li>
             </ul>
           </div>
@@ -320,7 +346,7 @@
             <li><strong>Risk &amp; Reliability Methods:- </strong> Seismic loss estimation, fragility analysis, Monte Carlo simulation</li>
             <li><strong>Programming Software:- </strong> Python, MATLAB, R, Excel-based numerical analysis</li>
             <li><strong>Document Preparation Software:- </strong> LaTeX, MS Office</li>
-            <li><strong>Reporting &amp; Mentoring:- </strong> Technical report and paper authoring, industry-sponsored project reports, conference presentations, mentoring junior researchers, expert lectures and hands-on sessions on 3psLCCA</li>
+            <li><strong>Reporting &amp; Mentoring:- </strong> Technical report and paper authoring, industry-sponsored project reports, conference presentations, mentoring junior researchers, workshop speaker (3psLCCA and OsdagBridge)</li>
             <li><strong>Other Software: </strong> Learning Management Systems & Tools (ie., Moodle, SAFE IITB, Bodhitree), Video Editing (ie., Shotcut, OpenShot)</li>
           </ul>
         </div>
@@ -370,6 +396,7 @@
               <li>Monetized environmental, social, and economic impacts for direct comparison.</li>
               <li>Incorporated probabilistic natural hazard loss estimation, with earthquake losses estimated using the FEMA P-58 methodology.</li>
               <li>Extended the framework to evaluate and compare seismic retrofit alternatives for buildings.</li>
+              <li>Incorporated the cost of carbon dioxide equivalent (CO<sub>2</sub>e) into whole-life decision-making, including trade-offs between life cycle cost and carbon.</li>
                             <li>Outputs: journal paper in <em>Sustainable Cities and Society</em>; two further journal manuscripts; conference papers at ICOSSAR 2021, 17 SEE (2022) and 18 WCEE (2024); posters at the Sustainability Conclave (2022) and the 1st Ph.D. Connect Conclave (2023).</li>
             </ul>
           </div>
@@ -428,27 +455,27 @@
             <div class="swiper gallerySwiper pressSwiper">
               <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage, SGSITS (1 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)">
-                  <span>Press coverage, SGSITS (1)</span>
+                <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage: 3psLCCA and OsdagBridge workshop, SGSITS Indore (1 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting on the 3psLCCA and OsdagBridge workshop at SGSITS, Indore (1 of 4)">
+                  <span>Press coverage, SGSITS Indore (1)</span>
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage, SGSITS (2 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)">
-                  <span>Press coverage, SGSITS (2)</span>
+                <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage: 3psLCCA and OsdagBridge workshop, SGSITS Indore (2 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting on the 3psLCCA and OsdagBridge workshop at SGSITS, Indore (2 of 4)">
+                  <span>Press coverage, SGSITS Indore (2)</span>
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage, SGSITS (3 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)">
-                  <span>Press coverage, SGSITS (3)</span>
+                <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage: 3psLCCA and OsdagBridge workshop, SGSITS Indore (3 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting on the 3psLCCA and OsdagBridge workshop at SGSITS, Indore (3 of 4)">
+                  <span>Press coverage, SGSITS Indore (3)</span>
                 </a>
               </div>
               <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage, SGSITS (4 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)">
-                  <span>Press coverage, SGSITS (4)</span>
+                <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage: 3psLCCA and OsdagBridge workshop, SGSITS Indore (4 of 4)">
+                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting on the 3psLCCA and OsdagBridge workshop at SGSITS, Indore (4 of 4)">
+                  <span>Press coverage, SGSITS Indore (4)</span>
                 </a>
               </div>
               </div>
