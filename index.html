@@ -551,17 +551,18 @@
         const it = items[idx];
         lbImg.src = it.src; lbImg.alt = it.caption || "";
         lbCap.textContent = (it.caption || "") + (items.length > 1 ? "  (" + (idx + 1) + " / " + items.length + ")" : "");
-        prevBtn.hidden = nextBtn.hidden = items.length < 2;
+        prevBtn.hidden = idx === 0;                   /* no "previous" on the first photo */
+        nextBtn.hidden = idx === items.length - 1;    /* no "next" on the last photo */
       }
       window.openLightbox = function (list, start) {
         items = list; idx = start || 0; show();
         lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
       };
       function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.removeAttribute("src"); }
-      function step(d) { if (items.length < 2) return; idx = (idx + d + items.length) % items.length; show(); }
+      function step(d) { const n = idx + d; if (n < 0 || n >= items.length) return; idx = n; show(); }  /* stops at the first and last photo */
       prevBtn.addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
       nextBtn.addEventListener("click", function (e) { e.stopPropagation(); step(1); });
-      lbImg.addEventListener("click", function (e) { if (items.length > 1) { e.stopPropagation(); step(1); } });
+      lbImg.addEventListener("click", function (e) { if (idx < items.length - 1) { e.stopPropagation(); step(1); } });
       document.addEventListener("click", function (e) {
         const t = e.target.closest("[data-lightbox]");
         if (!t) return;
