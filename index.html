@@ -57,6 +57,19 @@
       background:linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0)); }
     .swiper-pagination-bullet { width:12px; height:12px; margin:0 4px; cursor:pointer; }
 
+    /* ---------- Conference & event cards ---------- */
+    .event-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
+    .event-card { display:flex; flex-direction:column; text-align:left; padding:0; border:1px solid #D3E1CD; border-radius:12px; overflow:hidden;
+      background:#fff; cursor:zoom-in; box-shadow:0 2px 8px rgba(31,77,58,.08); transition:transform .2s, box-shadow .2s; font:inherit; color:inherit; }
+    .event-card:hover, .event-card:focus-visible { transform:translateY(-3px); box-shadow:0 8px 20px rgba(31,77,58,.18); }
+    .event-photo { position:relative; height:210px; background:#D3E2CC; }
+    .event-photo img { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
+    .event-count { position:absolute; right:10px; bottom:10px; background:rgba(22,56,40,.85); color:#fff; font-size:12px; font-weight:600; padding:3px 10px; border-radius:12px; }
+    .event-body { padding:14px 16px 16px; }
+    .event-body h5 { margin:0 0 6px; font-size:16px; line-height:1.35; }
+    .event-meta { margin:0 0 6px; font-size:14px; font-weight:600; color:#2E7D5B; }
+    .event-note { margin:0; font-size:13px; line-height:1.45; }
+
     /* ---------- Press cuttings ---------- */
     .press-item { display:block; text-decoration:none; color:inherit; cursor:zoom-in; }
     .press-item img { width:100%; height:300px; object-fit:cover; object-position:top; border-radius:8px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); display:block; }
@@ -68,6 +81,11 @@
     #lightbox.open { display:flex; }
     #lightbox img { max-width:96vw; max-height:84vh; object-fit:contain; background:#fff; border-radius:4px; }
     #lightbox p { color:#fff; margin:12px 0 0; font-size:15px; text-align:center; }
+    #lightbox .lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.15); color:#fff; border:0;
+      width:48px; height:48px; border-radius:50%; font-size:22px; cursor:pointer; }
+    #lightbox .lb-nav:hover { background:rgba(255,255,255,.3); }
+    #lightbox .lb-prev { left:16px; } #lightbox .lb-next { right:16px; }
+    #lightbox .lb-nav[hidden] { display:none; }
     #lightbox .lb-close { position:absolute; top:12px; right:20px; color:#fff; font-size:34px; line-height:1; }
 
     /* ============ Sustainability theme: deep forest green hero, sage sections, green footer ============ */
@@ -361,7 +379,7 @@
             <ul>
               <li><strong>Best Paper Award</strong> under the theme “Steel Bridges, Towers and Transportation Infrastructure” for the paper “Life Cycle Cost Comparison of Steel Bridges Across Seismic Zones” at the 12th International Conference on the Behaviour of Steel Structures in Seismic Areas (<strong>STESSA 2026</strong>), IIT Delhi.</li>
               <li> Recipient of <strong> ANRF's International Travel Support (ITS) scheme grant </strong> to present a research paper at the 9th International Symposium on Life Cycle Civil Engineering (9 IALCCE 2025) in Melbourne, Australia. </li>
-              <li>Speaker at the <strong>workshop on <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer">Osdag</a>, <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer">OsdagBridge</a> and <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a></strong> conducted by the SSRR Lab team (IIT Bombay) at Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore, with an expert lecture and hands-on session on 3psLCCA (see <a href="#Gallery">Gallery</a>).</li>
+              <li>Speaker at the <strong>workshop on <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer">Osdag</a>, <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer">OsdagBridge</a> and <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a></strong> conducted by the SSRR Lab team (IIT Bombay) at Shri Govindram Seksaria Institute of Technology and Science (SGSITS), Indore, with an expert lecture and hands-on session on 3psLCCA (see press coverage in the <a href="#Gallery">Gallery</a>).</li>
               <li>Completed training on the <strong>Science Based Targets initiative (SBTi)</strong>.</li>
               <li><strong>GATE 2018</strong>: AIR 3434, Score 626 (97.76 percentile among over 1.5 lakh aspirants) </li>
             </ul>
@@ -531,53 +549,13 @@
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Gallery</h1>
 
-          <!-- Seminar / conference photos: filled from the seminarPhotos list in the script at the bottom of this page.
-               Stays hidden until you add at least one photo there. -->
-          <div id="seminar-block" class="gallery-block" hidden>
-            <h3>Seminars &amp; Conferences</h3>
-            <div class="swiper gallerySwiper seminarSwiper">
-              <div class="swiper-wrapper" id="seminar-wrapper"></div>
-              <div class="swiper-pagination"></div>
-              <div class="swiper-button-prev" aria-label="Previous photo"></div>
-              <div class="swiper-button-next" aria-label="Next photo"></div>
-            </div>
+          <!-- Conferences & events: one card per event, built from the "events" list in the script at the bottom of this page.
+               Click a card to see all photos of that event. -->
+          <div id="events-block" class="gallery-block" hidden>
+            <h3>Conferences &amp; Events</h3>
+            <div class="event-grid" id="event-grid"></div>
           </div>
 
-          <!-- Newspaper cuttings: rotating carousel, click a cutting to read it full size -->
-          <div class="gallery-block">
-            <h3>In the News</h3>
-            <div class="swiper gallerySwiper pressSwiper">
-              <div class="swiper-wrapper">
-              <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore (1 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting on the Osdag, OsdagBridge and 3psLCCA workshop at SGSITS, Indore (1 of 4)">
-                  <span>Press coverage, SGSITS Indore (1)</span>
-                </a>
-              </div>
-              <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore (2 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting on the Osdag, OsdagBridge and 3psLCCA workshop at SGSITS, Indore (2 of 4)">
-                  <span>Press coverage, SGSITS Indore (2)</span>
-                </a>
-              </div>
-              <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Pradesh Prakash, Indore, 24 Nov 2026: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore">
-                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting from Pradesh Prakash, Indore, 24 Nov 2026, on the Osdag, OsdagBridge and 3psLCCA workshop at SGSITS, Indore">
-                  <span>Pradesh Prakash, Indore, 24 Nov 2026</span>
-                </a>
-              </div>
-              <div class="swiper-slide">
-                <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Dainik Bhaskar, Indore, 24 Nov 2026: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore">
-                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting from Dainik Bhaskar, Indore, 24 Nov 2026, on the Osdag, OsdagBridge and 3psLCCA workshop at SGSITS, Indore">
-                  <span>Dainik Bhaskar, Indore, 24 Nov 2026</span>
-                </a>
-              </div>
-              </div>
-              <div class="swiper-pagination"></div>
-              <div class="swiper-button-prev" aria-label="Previous cutting"></div>
-              <div class="swiper-button-next" aria-label="Next cutting"></div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -601,21 +579,52 @@
 <!-- Lightbox (click any gallery photo or cutting to enlarge) -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
     <span class="lb-close" aria-hidden="true">&times;</span>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#10094;</button>
     <img alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo">&#10095;</button>
     <p></p>
   </div>
 
   <script>
     /* ============================================================
-       ADD YOUR SEMINAR / CONFERENCE PHOTOS HERE
-       1. Upload the photo to assets/svg/Album/ (use names without spaces, e.g. ialcce-2025-01.jpg)
-       2. Add one line below:  { src: "assets/svg/Album/<file>", caption: "What / where / when" },
-       The "Seminars & Conferences" carousel appears automatically once the list has at least one photo.
+       CONFERENCES & EVENTS  (newest first)
+       To add an event:
+       1. Upload its photos to assets/svg/Album/  (e.g. "IALCCE2025 01.jpg", "IALCCE2025 02.jpg")
+       2. Copy one { ... } block below and edit it. The FIRST photo is the cover of the card.
        ============================================================ */
-    const seminarPhotos = [
-      // { src: "assets/svg/Album/ialcce-2025-01.jpg", caption: "Presenting at 9 IALCCE 2025, Melbourne" },
-      // { src: "assets/svg/Album/stessa-2026-01.jpg", caption: "Receiving the Best Paper Award, STESSA 2026, IIT Delhi" },
-      // { src: "assets/svg/Album/wcee-2024-01.jpg",   caption: "18 WCEE, Milan, 2024" },
+    const events = [
+      {
+        title: "Workshop on Osdag, OsdagBridge and 3psLCCA",
+        place: "SGSITS, Indore",
+        date:  "November 2026",
+        cover: "top",   /* newspaper cuttings: show the headline in the card */
+        note:  "Speaker (expert lecture and hands-on session on 3psLCCA) at the workshop conducted by the SSRR Lab team, IIT Bombay. Covered in the local press.",
+        photos: [
+          { src: "assets/svg/Album/SGSITS 04.jpg", caption: "Dainik Bhaskar, Indore, 24 Nov 2026: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore" },
+          { src: "assets/svg/Album/SGSITS 03.jpg", caption: "Pradesh Prakash, Indore, 24 Nov 2026: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore" },
+          { src: "assets/svg/Album/SGSITS 01.jpg", caption: "Press coverage: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore" },
+          { src: "assets/svg/Album/SGSITS 02.jpg", caption: "Press coverage: Osdag, OsdagBridge and 3psLCCA workshop, SGSITS Indore" }
+        ]
+      },
+      {
+        title: "18th World Conference on Earthquake Engineering (18WCEE)",
+        place: "Milan, Italy",
+        date:  "July 2024",
+        note:  "Oral presentation: Use of life cycle cost assessment framework to identify sustainable retrofit solutions",
+        photos: [
+          { src: "assets/svg/Album/WCEE2024 01.jpg", caption: "Presenting at 18WCEE, Milan, 2024" },
+          { src: "assets/svg/Album/WCEE2024 02.jpg", caption: "Plenary session, 18WCEE, Milan, 2024" }
+        ]
+      },
+      // {
+      //   title: "9th International Symposium on Life-Cycle Civil Engineering (IALCCE 2025)",
+      //   place: "Melbourne, Australia",
+      //   date:  "July 2025",
+      //   note:  "Oral presentation, supported by the ANRF International Travel Support grant",
+      //   photos: [
+      //     { src: "assets/svg/Album/IALCCE2025 01.jpg", caption: "Presenting at IALCCE 2025, Melbourne" }
+      //   ]
+      // },
     ];
 
     /* ---------- Helpers ---------- */
@@ -638,78 +647,83 @@
       autoplay: { delay: 4000, disableOnInteraction: false }
     });
 
-    /* ---------- 2. Seminar / conference photos ---------- */
+    /* ---------- 2. Conference & event cards ---------- */
     (function () {
-      if (!seminarPhotos.length) return;
-      const wrapper = document.getElementById("seminar-wrapper");
-      seminarPhotos.forEach(function (p) {
-        const slide = document.createElement("div");
-        slide.className = "swiper-slide";
-        const fig = document.createElement("figure");
-        fig.className = "photo-card";
-        fig.setAttribute("data-lightbox", "");
-        fig.setAttribute("data-caption", p.caption || "");
+      if (!events.length) return;
+      const grid = document.getElementById("event-grid");
+      events.forEach(function (ev) {
+        if (!ev.photos || !ev.photos.length) return;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "event-card";
+        card.setAttribute("aria-label", "View photos: " + ev.title);
+        const fig = document.createElement("div");
+        fig.className = "event-photo";
         const img = document.createElement("img");
-        img.src = encodeURI(p.src);
-        img.alt = p.alt || p.caption || "Seminar photo";
+        img.src = encodeURI(ev.photos[0].src);
+        img.alt = ev.photos[0].caption || ev.title;
         img.loading = "lazy";
+        if (ev.cover === "top") img.style.objectPosition = "top";
         fig.appendChild(img);
-        if (p.caption) {
-          const cap = document.createElement("figcaption");
-          cap.textContent = p.caption;
-          fig.appendChild(cap);
+        if (ev.photos.length > 1) {
+          const count = document.createElement("span");
+          count.className = "event-count";
+          count.textContent = ev.photos.length + " photos";
+          fig.appendChild(count);
         }
-        slide.appendChild(fig);
-        wrapper.appendChild(slide);
+        const body = document.createElement("div");
+        body.className = "event-body";
+        const h = document.createElement("h5"); h.textContent = ev.title;
+        const meta = document.createElement("p"); meta.className = "event-meta"; meta.textContent = ev.place + " \u00b7 " + ev.date;
+        body.appendChild(h); body.appendChild(meta);
+        if (ev.note) { const n = document.createElement("p"); n.className = "event-note"; n.textContent = ev.note; body.appendChild(n); }
+        card.appendChild(fig); card.appendChild(body);
+        card.addEventListener("click", function () {
+          window.openLightbox(ev.photos.map(function (p) { return { src: encodeURI(p.src), caption: p.caption || ev.title }; }), 0);
+        });
+        grid.appendChild(card);
       });
-      document.getElementById("seminar-block").hidden = false;
-      makeSwiper(".seminarSwiper", {
-        slidesPerView: 1,
-        spaceBetween: 16,
-        breakpoints: { 700: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } },
-        rewind: true,
-        speed: 800,
-        autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }
-      });
+      document.getElementById("events-block").hidden = false;
     })();
 
-    /* ---------- 3. Newspaper cuttings ---------- */
-    makeSwiper(".pressSwiper", {
-      slidesPerView: 1,
-      spaceBetween: 16,
-      breakpoints: { 600: { slidesPerView: 2 }, 1000: { slidesPerView: 3 } },
-      rewind: true,
-      speed: 800,
-      autoplay: { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true }
-    });
-
-    /* ---------- Lightbox ---------- */
+    /* ---------- Lightbox (single image or album with prev/next) ---------- */
     (function () {
       const lb = document.getElementById("lightbox");
       const lbImg = lb.querySelector("img");
       const lbCap = lb.querySelector("p");
-      function open(src, cap) {
-        lbImg.src = src;
-        lbImg.alt = cap || "";
-        lbCap.textContent = cap || "";
-        lb.classList.add("open");
-        lb.setAttribute("aria-hidden", "false");
+      const prevBtn = lb.querySelector(".lb-prev");
+      const nextBtn = lb.querySelector(".lb-next");
+      let items = [], idx = 0;
+      function show() {
+        const it = items[idx];
+        lbImg.src = it.src; lbImg.alt = it.caption || "";
+        lbCap.textContent = (it.caption || "") + (items.length > 1 ? "  (" + (idx + 1) + " / " + items.length + ")" : "");
+        prevBtn.hidden = nextBtn.hidden = items.length < 2;
       }
-      function close() {
-        lb.classList.remove("open");
-        lb.setAttribute("aria-hidden", "true");
-        lbImg.removeAttribute("src");
-      }
+      window.openLightbox = function (list, start) {
+        items = list; idx = start || 0; show();
+        lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+      };
+      function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.removeAttribute("src"); }
+      function step(d) { if (items.length < 2) return; idx = (idx + d + items.length) % items.length; show(); }
+      prevBtn.addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+      nextBtn.addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+      lbImg.addEventListener("click", function (e) { if (items.length > 1) { e.stopPropagation(); step(1); } });
       document.addEventListener("click", function (e) {
         const t = e.target.closest("[data-lightbox]");
         if (!t) return;
         const img = t.querySelector("img");
         if (!img) return;
         e.preventDefault();
-        open(img.currentSrc || img.src, t.getAttribute("data-caption") || "");
+        window.openLightbox([{ src: img.currentSrc || img.src, caption: t.getAttribute("data-caption") || "" }], 0);
       });
       lb.addEventListener("click", close);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      document.addEventListener("keydown", function (e) {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      });
     })();
 
     /* ---------- Top menu: mobile toggle + highlight the section in view ---------- */
