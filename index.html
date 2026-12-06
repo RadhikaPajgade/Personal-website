@@ -31,7 +31,10 @@
     .logo-name { margin:14px 0 0; text-align:center; font-weight:600; }
 
     /* ---------- Gallery ---------- */
-    .gallery-block { width:100%; min-width:0; margin-bottom:28px; }
+    /* Sliders inside flex layouts need min-width:0 all the way up, otherwise the slider grows to the width of its images */
+    #Gallery .primary_container, #Gallery .flexbox_item { min-width:0; }
+    .gallery-block { width:100%; min-width:0; max-width:100%; margin-bottom:28px; }
+    .gallerySwiper { max-width:100%; overflow:hidden; }
     .gallery-block[hidden] { display:none; }
     .gallery-block h3 { margin:6px 0 14px; }
 
@@ -311,10 +314,13 @@
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Technical Skills</h1>
           <ul>
-            <li><strong>Design &amp; Analysis Software:- </strong> ETABS, SAP2000, STAAD.Pro, SAFE, MIDAS, AutoCAD, OpenSees, Seismosoft, <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer">Osdag</a></li>
-            <li><strong>Hazard, Risk &amp; Sustainability Tools:- </strong> PACT (FEMA P-58), OpenQuake, <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a>, Athena Impact Estimator</li>
-            <li><strong>Programming Software:- </strong> Python, MATLAB, R</li>
+            <li><strong>Carbon &amp; Sustainability:- </strong> Whole-life carbon assessment, life cycle assessment (LCA), embodied carbon of infrastructure, cost of CO<sub>2</sub>e, life cycle sustainability assessment, sustainability-based comparison of design alternatives, science-based targets (SBTi; training completed)</li>
+            <li><strong>Design &amp; Analysis Software:- </strong> ETABS, SAP2000, STAAD.Pro, SAFE, MIDAS, AutoCAD, OpenSees, Seismosoft, <a href="https://osdag.fossee.in/" target="_blank" rel="noopener noreferrer">Osdag</a>, <a href="https://osdagbridge.github.io/" target="_blank" rel="noopener noreferrer">OsdagBridge</a></li>
+            <li><strong>Hazard, Risk &amp; Sustainability Tools:- </strong> PACT (FEMA P-58), OpenQuake, <a href="https://3pslcca.github.io/" target="_blank" rel="noopener noreferrer">3psLCCA</a>, Athena Impact Estimator, ArcGIS</li>
+            <li><strong>Risk &amp; Reliability Methods:- </strong> Seismic loss estimation, fragility analysis, Monte Carlo simulation</li>
+            <li><strong>Programming Software:- </strong> Python, MATLAB, R, Excel-based numerical analysis</li>
             <li><strong>Document Preparation Software:- </strong> LaTeX, MS Office</li>
+            <li><strong>Reporting &amp; Mentoring:- </strong> Technical report and paper authoring, industry-sponsored project reports, conference presentations, mentoring junior researchers, expert lectures and hands-on sessions on 3psLCCA</li>
             <li><strong>Other Software: </strong> Learning Management Systems & Tools (ie., Moodle, SAFE IITB, Bodhitree), Video Editing (ie., Shotcut, OpenShot)</li>
           </ul>
         </div>
@@ -423,25 +429,25 @@
               <div class="swiper-wrapper">
               <div class="swiper-slide">
                 <a class="press-item" href="assets/svg/Album/SGSITS%2001.jpg" data-lightbox data-caption="Press coverage, SGSITS (1 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)" loading="lazy">
+                  <img src="assets/svg/Album/SGSITS%2001.jpg" alt="Newspaper cutting about my talk at SGSITS (1 of 4)">
                   <span>Press coverage, SGSITS (1)</span>
                 </a>
               </div>
               <div class="swiper-slide">
                 <a class="press-item" href="assets/svg/Album/SGSITS%2002.jpg" data-lightbox data-caption="Press coverage, SGSITS (2 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)" loading="lazy">
+                  <img src="assets/svg/Album/SGSITS%2002.jpg" alt="Newspaper cutting about my talk at SGSITS (2 of 4)">
                   <span>Press coverage, SGSITS (2)</span>
                 </a>
               </div>
               <div class="swiper-slide">
                 <a class="press-item" href="assets/svg/Album/SGSITS%2003.jpg" data-lightbox data-caption="Press coverage, SGSITS (3 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)" loading="lazy">
+                  <img src="assets/svg/Album/SGSITS%2003.jpg" alt="Newspaper cutting about my talk at SGSITS (3 of 4)">
                   <span>Press coverage, SGSITS (3)</span>
                 </a>
               </div>
               <div class="swiper-slide">
                 <a class="press-item" href="assets/svg/Album/SGSITS%2004.jpg" data-lightbox data-caption="Press coverage, SGSITS (4 of 4)">
-                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)" loading="lazy">
+                  <img src="assets/svg/Album/SGSITS%2004.jpg" alt="Newspaper cutting about my talk at SGSITS (4 of 4)">
                   <span>Press coverage, SGSITS (4)</span>
                 </a>
               </div>
