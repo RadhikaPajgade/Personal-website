@@ -37,6 +37,8 @@
       background:#0b5ed7; color:#fff !important; text-decoration:none !important; font-size:22px; transition:background .2s, transform .2s; }
     .hero-icons a:hover, .hero-icons a:focus-visible { background:#08428f; transform:translateY(-2px); }
     .hero-icons a i { line-height:1; }
+    .hero-icons { flex-wrap:wrap; align-items:center; }
+    .hero-icons a.cv-btn { width:auto; border-radius:23px; padding:0 20px; font-size:16px; font-weight:600; gap:8px; }
 
     /* ---------- Gallery ---------- */
     /* Sliders inside flex layouts need min-width:0 all the way up, otherwise the slider grows to the width of its images */
@@ -67,6 +69,46 @@
     #lightbox p { color:#fff; margin:12px 0 0; font-size:15px; text-align:center; }
     #lightbox .lb-close { position:absolute; top:12px; right:20px; color:#fff; font-size:34px; line-height:1; }
 
+    /* ============ Sustainability theme (forest green + sage + warm off-white) ============ */
+    :root {
+      --eco-forest:#1F4D3A;   /* headings, footer, buttons */
+      --eco-green:#2E7D5B;    /* links, accents */
+      --eco-leaf:#8DB580;     /* underline bars, hover tints */
+      --eco-sage:#EEF3EC;     /* alternate section background */
+      --eco-paper:#FAFAF6;    /* main section background */
+      --eco-text:#1E2A24;
+    }
+    body { background:var(--eco-paper); color:var(--eco-text); }
+    main > section { background-color:var(--eco-paper); }
+    main > section:nth-of-type(even) { background-color:var(--eco-sage); }
+    main > section#Home { background:linear-gradient(135deg, #E3EEDF 0%, #F4F8F1 60%, #FAFAF6 100%); border-bottom:1px solid #DCE7D7; }
+    main > section#Affiliations { background-color:#FFFFFF; border-bottom:1px solid #E6ECE3; }
+    main h1, main h3, main h4, main h5 { color:var(--eco-forest); }
+    main section:not(#Home) h1 { position:relative; padding-bottom:10px; margin-bottom:18px; }
+    main section:not(#Home) h1::after { content:""; position:absolute; left:0; bottom:0; width:56px; height:4px; border-radius:2px; background:var(--eco-leaf); }
+    main a { color:var(--eco-green); }
+    main a:hover { color:var(--eco-forest); }
+    #Experience h3 u { text-decoration:none; }
+    main hr { border-color:#D5E2D0; opacity:1; }
+    .table-bordered td { border-color:#CFDCCB !important; padding:8px 14px; }
+    .table-bordered tr:first-child td { background:var(--eco-forest); color:#fff; }
+
+    .navbar-container { background:rgba(250,250,246,.96) !important; box-shadow:0 1px 6px rgba(31,77,58,.12); }
+    .navbar-container a, .navbar-container h5 { color:var(--eco-forest) !important; }
+    .navbar-container a:hover h5 { color:var(--eco-green) !important; }
+
+    .hero-icons a { background:var(--eco-forest); }
+    .hero-icons a:hover, .hero-icons a:focus-visible { background:var(--eco-green); }
+    .hero-tagline { color:var(--eco-green); }
+    #Home img { border-radius:10px; box-shadow:0 4px 14px rgba(31,77,58,.18); }
+
+    .swiper-pagination-bullet-active { background:var(--eco-green) !important; }
+    .swiper-button-next, .swiper-button-prev { color:var(--eco-forest) !important; }
+    .photo-card { background:#DCE7D7; }
+    .logo-name { color:var(--eco-forest); }
+
+    footer > div { background-color:var(--eco-forest) !important; min-height:60px !important; }
+
     .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); border:0; }
   </style>
 
@@ -93,7 +135,7 @@
   <!-- Main Content -->
   <main aria-label="Content">
     <!-- Home Section -->
-    <section id="Home" class="Home" style="background-color:#B0E0E6">
+    <section id="Home" class="Home">
       <div class="flexbox_container_two_col flexbox_container_flip primary_container" style="padding-top: 20px;padding-bottom: 20px;">
         <div class="flexbox_item">
           <div>
@@ -105,6 +147,9 @@
             </a>
           </div>
           <div class="hero-icons">
+            <a class="cv-btn" href="assets/svg/Radhika%20Resume.pdf" download="Radhika_Pajgade_Resume.pdf" title="Download CV (PDF)">
+              <i class="fa fa-download" aria-hidden="true"></i> Download CV
+            </a>
             <a href="https://www.linkedin.com/in/radhika-pajgade/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
               <i class="fa fa-linkedin" aria-hidden="true"></i>
             </a>
@@ -126,7 +171,7 @@
     </section>
 
     <!-- Affiliations (rotating logo carousel) -->
-    <section id="Affiliations" class="Affiliations" style="background-color:#E0FFFF">
+    <section id="Affiliations" class="Affiliations">
       <div class="swiper logoSwiper">
         <div class="swiper-wrapper">
         <div class="swiper-slide">
@@ -153,7 +198,7 @@
     </section>
 
     <!-- Research Interests Section -->
-    <section id="Interests-Research" class="Interests-Research" style="background-color:#B0E0E6">
+    <section id="Interests-Research" class="Interests-Research">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Research Interests</h1>
@@ -163,7 +208,7 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="Experience" class="Experience" style="background-color:#E0FFFF">
+    <section id="Experience" class="Experience">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Experience</h1>
@@ -223,7 +268,7 @@
     </section>
 
     <!-- Education Section -->
-    <section id="Education" class="Education" style="background-color:#B0E0E6">
+    <section id="Education" class="Education">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Education</h1>
@@ -259,7 +304,7 @@
     </section>
 
     <!-- Achievements Section -->
-    <section id="Achievements" class="Achievements" style="background-color:#E0FFFF">
+    <section id="Achievements" class="Achievements">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Achievements</h1>
@@ -277,7 +322,7 @@
     </section>
 
     <!-- Publications Section -->
-    <section id="Publications" class="Publications" style="background-color:#B0E0E6">
+    <section id="Publications" class="Publications">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Publications</h1>
@@ -335,7 +380,7 @@
     </section>
 
     <!-- Technical Skills Section -->
-    <section id="Technical-Skills" class="Technical-Skills" style="background-color:#E0FFFF">
+    <section id="Technical-Skills" class="Technical-Skills">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Technical Skills</h1>
@@ -354,7 +399,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="Projects" class="Projects" style="background-color:#B0E0E6">
+    <section id="Projects" class="Projects">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Research &amp; Academic Projects</h1>
@@ -417,7 +462,7 @@
     </section>
 
     <!-- Professional Memberships Section -->
-    <section id="Memberships" class="Memberships" style="background-color:#E0FFFF">
+    <section id="Memberships" class="Memberships">
       <div class="primary_container" style="margin-bottom: 0px; margin-top: 0px;">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Professional Memberships</h1>
@@ -432,7 +477,7 @@
     </section>
 
     <!-- Gallery Section -->
-    <section id="Gallery" class="Gallery" style="background-color:#B0E0E6; scroll-margin-top:70px">
+    <section id="Gallery" class="Gallery" style="scroll-margin-top:70px">
       <div class="primary_container">
         <div class="flexbox_item" style="padding-top: 20px; padding-bottom:20px; padding-right: 0px; align-items: stretch;">
           <h1 style="font-weight:700;">Gallery</h1>
